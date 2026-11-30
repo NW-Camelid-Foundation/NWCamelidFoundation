@@ -34,15 +34,15 @@
 
 // Dropdown behavior
 // ─────────────────────────────────────────────────────────────────────────────
-// Desktop (≥721px) — pure JS control, no CSS :hover dependency:
+// Desktop (≥901px) — pure JS control, no CSS :hover dependency:
 //   MOUSE:    mouseenter adds .js-open (closing all others first for mutual
 //             exclusion). mouseleave removes .js-open.
 //   KEYBOARD: Enter/ArrowDown adds .kb-open. Tab-out and Escape remove it.
 //
-// Mobile (≤720px) — click toggles .is-open; CSS shows panel from that class.
+// Mobile and tablet (≤900px) — click toggles .is-open; CSS shows panel from that class.
 // ─────────────────────────────────────────────────────────────────────────────
 (function () {
-  var mq    = window.matchMedia('(max-width: 720px)');   // true = mobile
+  var mq    = window.matchMedia('(max-width: 900px)');   // true = mobile
   var items = document.querySelectorAll('.has-dropdown');
 
   // ── Utilities ─────────────────────────────────────────────────────────────

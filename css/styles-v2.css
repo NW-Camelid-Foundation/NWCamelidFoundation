@@ -453,6 +453,11 @@ blockquote {
   transition: color var(--transition), background-color var(--transition), opacity var(--transition);
 }
 
+/* Top-level menu items stay on one line (keeps the dropdown arrow beside its label) */
+.main-nav > ul > li > a {
+  white-space: nowrap;
+}
+
 .main-nav a:hover {
   color: var(--light);
   background: rgba(250,248,245,0.11);
@@ -539,7 +544,7 @@ blockquote {
    .js-open   — mouse users (set/cleared by JS mouseenter/mouseleave).
    .kb-open   — keyboard users (set by JS on Enter/ArrowDown, cleared on
                 next mouseenter or Tab-out). */
-@media (min-width: 721px) {
+@media (min-width: 901px) {
   .has-dropdown.js-open .dropdown,
   .has-dropdown.kb-open .dropdown {
     display: flex;
@@ -2286,6 +2291,10 @@ details .details-body {
   align-items: center;
 }
 
+/* Let hero columns shrink below their content's natural width,
+   so a form or image inside can never push the page wider than the screen. */
+.page-hero-grid > * { min-width: 0; }
+
 /* Board portrait row: 8 circular photos across on desktop */
 .portrait-row {
   display: grid;
@@ -2322,29 +2331,9 @@ body { overflow-x: hidden; }
 
   /* Portrait row: 4 across at tablet */
   .portrait-row { grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
-}
 
-@media (max-width: 720px) {
-  h1 { font-size: var(--size-2xl); }
-  h2 { font-size: var(--size-xl); }
-  h3 { margin-top: 1.5rem; margin-bottom: 1rem; }
-
-  .section { padding-block: 2.5rem; }
-
-  /* Page hero reduced padding + single column */
-  .page-hero { padding-block: 2.5rem; }
-  .page-hero-grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-  /* Image moves below text in page heroes on mobile */
-  .page-hero-grid > *:last-child { order: 1; }
-
-  /* Prevent oversized images inside heroes on mobile */
-  .page-hero-grid img { max-height: 260px; object-fit: cover; }
-  /* Illustrations should show fully, not be cropped */
-  .page-hero-grid .honorarium-illus { max-height: none; object-fit: initial; }
-
+  /* Navigation: the hamburger menu takes over at tablet width and below,
+     so the full menu never runs past the edge of the screen. */
   .nav-toggle { display: flex; }
 
   .main-nav {
@@ -2395,6 +2384,28 @@ body { overflow-x: hidden; }
     font-size: var(--size-xs);
     opacity: 0.9;
   }
+}
+
+@media (max-width: 720px) {
+  h1 { font-size: var(--size-2xl); }
+  h2 { font-size: var(--size-xl); }
+  h3 { margin-top: 1.5rem; margin-bottom: 1rem; }
+
+  .section { padding-block: 2.5rem; }
+
+  /* Page hero reduced padding + single column */
+  .page-hero { padding-block: 2.5rem; }
+  .page-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  /* Image moves below text in page heroes on mobile */
+  .page-hero-grid > *:last-child { order: 1; }
+
+  /* Prevent oversized images inside heroes on mobile */
+  .page-hero-grid img { max-height: 260px; object-fit: cover; }
+  /* Illustrations should show fully, not be cropped */
+  .page-hero-grid .honorarium-illus { max-height: none; object-fit: initial; }
 
   .grid-2 { grid-template-columns: 1fr; }
   .grid-3 { grid-template-columns: 1fr; }
