@@ -2574,3 +2574,51 @@ body { overflow-x: hidden; }
 .feature-photo { margin: 0; }
 .feature-photo img { width: 100%; height: auto; display: block; border-radius: var(--radius-md); }
 .feature-section .feature-figure { color: var(--gold); font-weight: 600; }
+
+/* Homepage mission: "What We Do" card with three branches below */
+.mission-tree { --tree-gap: 2rem; --tree-drop: 1.75rem; --tree-line: 2px solid var(--border); }
+.mission-tree h3 { margin-top: 0; margin-bottom: 0.75rem; }
+.mission-tree .card { display: flex; flex-direction: column; }
+.mission-tree .card-link { margin-top: auto; padding-top: 1rem; }
+.mission-tree__root {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto calc(var(--tree-drop) * 2);
+  text-align: center;
+}
+.mission-tree__root::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  height: var(--tree-drop);
+  border-left: var(--tree-line);
+}
+.mission-tree__branches {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--tree-gap);
+}
+.mission-tree__branches::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--tree-drop) * -1);
+  left: calc((100% - 2 * var(--tree-gap)) / 6);
+  right: calc((100% - 2 * var(--tree-gap)) / 6);
+  border-top: var(--tree-line);
+}
+.mission-tree__branches > .card { position: relative; }
+.mission-tree__branches > .card::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: var(--tree-drop);
+  border-left: var(--tree-line);
+}
+@media (max-width: 720px) {
+  .mission-tree__branches { grid-template-columns: 1fr; gap: var(--tree-drop); }
+  .mission-tree__branches::before { display: none; }
+  .mission-tree__root { margin-bottom: var(--tree-drop); }
+}
