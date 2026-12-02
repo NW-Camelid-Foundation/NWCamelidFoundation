@@ -131,12 +131,13 @@ p:last-child { margin-bottom: 0; }
 
 .section-label {
   display: block;
-  font-size: var(--size-xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--size-md);
+  font-weight: 400;
   color: var(--green-dark);
-  margin-bottom: 1.5rem;
+  margin-top: -0.75rem;
+  margin-bottom: 1.25rem;
 }
 
 blockquote {
@@ -1857,12 +1858,12 @@ blockquote {
 
 .feature-eyebrow {
   display: block;
-  font-size: var(--size-xs);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--size-md);
   color: var(--gold);
-  margin-bottom: 0.75rem;
+  margin-top: -0.5rem;
+  margin-bottom: 1rem;
 }
 
 .feature-section h2 {
@@ -1950,6 +1951,7 @@ blockquote {
 
 .cta-band .section-label {
   color: var(--gold);
+  margin-top: 0;
   margin-bottom: 1rem;
 }
 
@@ -2631,3 +2633,8 @@ body { overflow-x: hidden; }
   .mission-tree__branches::before { display: none; }
   .mission-tree__root { margin-bottom: var(--tree-drop); }
 }
+
+/* Consistent 12px space between a heading and the italic subtitle under it */
+:is(h1, h2, h3):has(+ .section-label, + .feature-eyebrow) { margin-bottom: 0.75rem; }
+:is(h1, h2, h3) + .section-label,
+:is(h1, h2, h3) + .feature-eyebrow { margin-top: 0; margin-bottom: 2rem; }
