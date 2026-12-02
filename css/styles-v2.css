@@ -2637,4 +2637,4 @@ body { overflow-x: hidden; }
 /* Consistent 12px space between a heading and the italic subtitle under it */
 :is(h1, h2, h3):has(+ .section-label, + .feature-eyebrow) { margin-bottom: 0.75rem; }
 :is(h1, h2, h3) + .section-label,
-:is(h1, h2, h3) + .feature-eyebrow { margin-top: 0; }
+:is(h1, h2, h3) + .feature-eyebrow { margin-top: 0; margin-bottom: 2rem; }
