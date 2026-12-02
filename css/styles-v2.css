@@ -2634,7 +2634,7 @@ body { overflow-x: hidden; }
   .mission-tree__root { margin-bottom: var(--tree-drop); }
 }
 
-/* Consistent space between a heading and the italic subtitle under it */
-:is(h1, h2, h3):has(+ .section-label, + .feature-eyebrow) { margin-bottom: 1rem; }
+/* Consistent 12px space between a heading and the italic subtitle under it */
+:is(h1, h2, h3):has(+ .section-label, + .feature-eyebrow) { margin-bottom: 0.75rem; }
 :is(h1, h2, h3) + .section-label,
 :is(h1, h2, h3) + .feature-eyebrow { margin-top: 0; }
