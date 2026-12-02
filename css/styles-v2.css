@@ -125,7 +125,7 @@ p:last-child { margin-bottom: 0; }
 
 .lead {
   font-size: var(--size-md);
-  color: var(--text);
+  color: var(--muted);
   line-height: 1.8;
 }
 
@@ -197,8 +197,10 @@ blockquote {
 }
 
 .section-header {
+  text-align: center;
   max-width: 680px;
-  margin-bottom: 2.5rem;
+  margin-inline: auto;
+  margin-bottom: 3rem;
 }
 
 .section-header h2 {
@@ -257,8 +259,8 @@ blockquote {
    ------------------------------------------------------------ */
 .btn {
   display: inline-block;
-  padding: 0.55rem 1.25rem;
-  border-radius: var(--radius-sm);
+  padding: 0.5rem 1.4rem;
+  border-radius: 100px;
   font-family: var(--font-body);
   font-size: var(--size-sm);
   font-weight: 600;
@@ -279,11 +281,13 @@ blockquote {
   background: transparent;
   color: var(--brown);
   border-color: var(--brown);
+  box-shadow: inset 0 0 0 1px var(--brown);
 }
 
 .btn-primary:hover {
   background: var(--brown);
   color: var(--light);
+  transform: translateY(-1px);
 }
 
 /* Outline — muted secondary. Sits alongside a primary action. */
@@ -291,11 +295,13 @@ blockquote {
   background: transparent;
   color: var(--muted);
   border-color: var(--border);
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 
 .btn-secondary:hover {
   border-color: var(--brown);
   color: var(--brown);
+  box-shadow: inset 0 0 0 1px var(--brown);
 }
 
 /* Filled — terracotta. Consistent donate button across all contexts. */
@@ -303,11 +309,14 @@ blockquote {
   background: var(--terra);
   color: white;
   border-color: var(--terra);
+  box-shadow: 0 2px 12px rgba(130,62,29,0.30);
 }
 
 .btn-donate:hover {
   background: #6D3318;
   border-color: #6D3318;
+  box-shadow: 0 4px 18px rgba(130,62,29,0.40);
+  transform: translateY(-1px);
 }
 
 /* Filled — terracotta. Reserved for the primary donate CTA section only. */
@@ -315,11 +324,14 @@ blockquote {
   background: var(--terra);
   color: white;
   border-color: var(--terra);
+  box-shadow: 0 2px 12px rgba(130,62,29,0.30);
 }
 
 .btn-filled:hover {
   background: #6D3318;
   border-color: #6D3318;
+  box-shadow: 0 4px 18px rgba(130,62,29,0.40);
+  transform: translateY(-1px);
 }
 
 /* Light outline — for buttons sitting on dark backgrounds */
@@ -327,6 +339,7 @@ blockquote {
   background: transparent;
   color: var(--light);
   border-color: rgba(250,247,242,0.45);
+  box-shadow: inset 0 0 0 1px rgba(250,247,242,0.45);
 }
 
 .btn-light:hover {
@@ -335,7 +348,7 @@ blockquote {
 }
 
 .btn-lg {
-  padding: 0.75rem 1.75rem;
+  padding: 0.75rem 2.75rem;
   font-size: var(--size-base);
 }
 
@@ -474,8 +487,9 @@ blockquote {
   background: var(--terra);
   color: white;
   border: 1.5px solid var(--terra);
-  border-radius: var(--radius-sm);
-  padding: 0.5rem 1.1rem;
+  box-shadow: 0 2px 10px rgba(130,62,29,0.35);
+  border-radius: 100px;
+  padding: 0.58rem 1.3rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   opacity: 1;
@@ -484,6 +498,7 @@ blockquote {
 .main-nav .nav-donate a:hover {
   background: #6D3318;
   border-color: #6D3318;
+  box-shadow: 0 4px 14px rgba(130,62,29,0.45);
   color: white;
 }
 
@@ -682,7 +697,8 @@ blockquote {
 .hero-media {
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 16px 48px rgba(0,0,0,0.12);
   min-height: 320px;
 }
 
@@ -694,7 +710,7 @@ blockquote {
   display: block;
   object-fit: cover;
   object-position: center top;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-lg);
 }
 
 .hero-media iframe {
@@ -902,7 +918,10 @@ blockquote {
   transition: box-shadow var(--transition), transform var(--transition);
 }
 
-
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-3px);
+}
 
 .card-icon {
   width: 48px;
@@ -2551,34 +2570,7 @@ body { overflow-x: hidden; }
 }
 
 
-/* ------------------------------------------------------------
-   Option 3: plain-language building blocks
-   ------------------------------------------------------------ */
-.record-band { background: var(--brown); color: var(--light); padding: 2.75rem 0; }
-.record-band p { font-family: var(--font-heading); font-size: clamp(1.25rem, 2.6vw, 1.625rem); line-height: 1.5; max-width: 46ch; margin: 0; color: var(--light); }
-.record-band strong { color: var(--gold); font-weight: 600; }
-
-.story-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 3.5rem; align-items: start; }
-.story-grid--flip { grid-template-columns: 7fr 5fr; }
-.story-grid--flip > figure { order: 2; }
-.story-grid figure { margin: 0; }
-.story-grid img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
-.story-grid figcaption { font-size: var(--size-xs); color: var(--muted); margin-top: 0.5rem; }
-
-.plain-list { margin: 0; max-width: 62ch; }
-.plain-list dt { font-weight: 600; margin-top: 1.25rem; }
-.plain-list dt:first-child { margin-top: 0; }
-.plain-list dd { margin: 0.25rem 0 0; line-height: 1.7; }
-.plain-list a, .text-link { color: var(--terra); }
-
-.dated-list { list-style: none; margin: 0; padding: 0; max-width: 720px; }
-.dated-list li { padding: 1.25rem 0; border-top: 1px solid var(--border); }
-.dated-list li:last-child { border-bottom: 1px solid var(--border); }
-.dated-list time, .dated-list .meta { display: block; font-size: var(--size-xs); color: var(--muted); margin-bottom: 0.35rem; }
-.dated-list h3 { font-size: var(--size-md); margin: 0 0 0.35rem; }
-.dated-list p { margin: 0; line-height: 1.65; }
-
-@media (max-width: 820px) {
-  .story-grid, .story-grid--flip { grid-template-columns: 1fr; gap: 2rem; }
-  .story-grid--flip > figure { order: 0; }
-}
+/* Research spotlight: photo in place of the stat tiles */
+.feature-photo { margin: 0; }
+.feature-photo img { width: 100%; height: auto; display: block; border-radius: var(--radius-md); }
+.feature-section .feature-figure { color: var(--gold); font-weight: 600; }
