@@ -2617,7 +2617,16 @@ body { overflow-x: hidden; }
   height: var(--tree-drop);
   border-left: var(--tree-line);
 }
+@media (max-width: 900px) {
+  .mission-tree { --tree-gap: 1rem; }
+  .mission-tree__branches > .card { padding: 1.25rem; }
+  .mission-tree__branches h3 { font-size: var(--size-lg); }
+  .mission-tree__branches p { font-size: var(--size-sm); }
+}
 @media (max-width: 720px) {
+  .mission-tree__branches { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 520px) {
   .mission-tree__branches { grid-template-columns: 1fr; gap: var(--tree-drop); }
   .mission-tree__branches::before { display: none; }
   .mission-tree__root { margin-bottom: var(--tree-drop); }
