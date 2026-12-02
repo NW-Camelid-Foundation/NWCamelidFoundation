@@ -15,6 +15,33 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Fundraiser — North West Camelid Foundation</title>
   <link rel="stylesheet" href="css/styles-v2.css?v=brown173">
+  <style>
+    .letter-page { background: var(--bg); padding: 3rem 0 5rem; }
+    .letter { max-width: 640px; margin-inline: auto; padding-inline: 16px; }
+    .letter .letter-draft-note { font-family: var(--font-body); font-size: var(--size-sm); line-height: 1.5; color: var(--muted); border-left: 3px solid var(--gold); padding: 0.5rem 0.75rem; margin: 0 0 2rem; background: var(--surface); }
+    .letter-photo { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+    .letter .letter-photo-caption { font-family: var(--font-body); font-size: var(--size-xs); line-height: 1.4; color: var(--muted); margin: 0.5rem 0 2.5rem; }
+    .letter h1 { font-family: var(--font-heading); font-size: clamp(1.75rem, 5vw, 2.25rem); line-height: 1.2; margin: 0 0 2rem; }
+    .letter p { font-family: var(--font-heading); font-size: 1.1875rem; line-height: 1.7; margin: 0 0 1.25rem; color: var(--text); }
+    .letter blockquote { margin: 1.75rem 0; padding-left: 1.25rem; border-left: 2px solid var(--terra); }
+    .letter blockquote p { font-style: italic; margin-bottom: 0.5rem; }
+    .letter blockquote cite { font-family: var(--font-body); font-size: var(--size-sm); font-style: normal; color: var(--muted); }
+    .letter-inset { float: right; width: 180px; margin: 0.35rem 0 1rem 1.5rem; }
+    .letter-inset img { width: 100%; height: auto; display: block; border-radius: var(--radius-sm); }
+    .letter-inset span { display: block; font-size: var(--size-xs); color: var(--muted); margin-top: 0.4rem; line-height: 1.4; }
+    .letter-give { clear: both; margin: 2.5rem 0; padding: 1.75rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .letter .letter-give p { margin-bottom: 1rem; }
+    .letter-give small { display: block; font-size: var(--size-xs); color: var(--muted); margin-top: 0.75rem; }
+    .letter-sign { margin-top: 2rem; }
+    .letter-sign strong { display: block; font-family: var(--font-heading); font-size: 1.1875rem; }
+    .letter-sign span { font-size: var(--size-sm); color: var(--muted); }
+    .letter .letter-ps { margin-top: 2.5rem; }
+    .letter-ein { font-family: var(--font-body) !important; font-size: var(--size-xs) !important; color: var(--muted) !important; margin-top: 2.5rem !important; }
+    @media (max-width: 560px) {
+      .letter-inset { float: none; width: 100%; max-width: 260px; margin: 0.5rem 0 1.5rem; }
+      .letter p { font-size: 1.0625rem; }
+    }
+  </style>
 </head>
 <body>
 
@@ -56,129 +83,62 @@
   </header>
 
   <!--
-    GIVEBUTTER LINK: every "Give on GiveButter" button on this page points to the
-    placeholder URL https://givebutter.com/REPLACE-WITH-NWCF-CAMPAIGN
-    Find-and-replace it with the real GiveButter campaign URL before publishing.
+    GIVEBUTTER LINK: the button on this page points to the placeholder URL
+    https://givebutter.com/REPLACE-WITH-NWCF-CAMPAIGN
+    Replace it with the real GiveButter campaign URL before publishing.
+    LETTER TEXT: drafted from facts on the site; needs Glen Pfefferkorn's approval.
   -->
 
-  <!-- Breadcrumb -->
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <div class="container">
-      <ol>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="donate.html">Donate</a></li>
-        <li><span aria-current="page">Fundraiser</span></li>
-      </ol>
-    </div>
-  </nav>
+  <main class="letter-page">
+    <article class="letter">
 
-  <main>
+      <p class="letter-draft-note">Draft for review. The letter below is written in Glen Pfefferkorn's name and needs his approval before this page goes live.</p>
 
-    <!-- ===================== PAGE HERO ===================== -->
-    <section class="page-hero">
-      <div class="container">
-        <div class="page-hero-grid" style="align-items:center;">
-          <div>
-            <span class="section-label">NWCF Fundraiser</span>
-            <h1>Help Fund the Next 40 Years of Camelid Health</h1>
-            <p class="lead">Since 1986, the North West Camelid Foundation has funded the veterinary research and scholarships that keep llamas and alpacas healthy. 100% of fundraiser proceeds go directly to camelid research and scholarships.</p>
-            <div class="btn-group">
-              <a href="https://givebutter.com/REPLACE-WITH-NWCF-CAMPAIGN" class="btn btn-donate btn-lg" target="_blank" rel="noopener noreferrer">Give on GiveButter</a>
-              <a href="research.html" class="btn btn-secondary btn-lg">See What We Fund</a>
-            </div>
-            <p style="font-size:0.75rem; color:var(--muted); margin:0.75rem 0 0;">Opens GiveButter in a new tab. Credit cards, debit cards, and other payment methods accepted.</p>
-          </div>
-          <div>
-            <img src="images/fundraiser-community.png" alt="Volunteers and a speaker with a microphone at an outdoor NWCF fundraiser" loading="eager" style="width:100%; height:auto; border-radius:var(--radius-md); display:block;">
-          </div>
-        </div>
+      <img class="letter-photo" src="images/fundraiser-community.png" alt="Volunteers and a speaker with a microphone at an outdoor NWCF fundraiser" loading="eager">
+      <p class="letter-photo-caption">Volunteers at an NWCF fundraiser.</p>
+
+      <h1>A letter from our president</h1>
+
+      <p>Dear friends,</p>
+
+      <p>In 1986, a group of llama and alpaca breeders here in the Pacific Northwest decided our animals needed more veterinary attention and more science behind their care. So we started raising money for research at Oregon State University. Forty years later, we're still doing it.</p>
+
+      <p>We started the scholarship in 1993 with a raffle at the Llama Bazaar at AgFest. Farms donated pairs of pet male llamas, and when ticket sales came up short, board members made up the difference out of their own pockets. Since 2003 that scholarship has been an endowment at OSU, and it pays out every year.</p>
+
+      <figure class="letter-inset">
+        <img src="images/scholarship-grace-montgomery.jpg" alt="Portrait of Dr. Grace Montgomery">
+        <span>Dr. Grace Montgomery, NWCF scholar (2023) and now a board member.</span>
+      </figure>
+
+      <p>Grace Montgomery is a good example of where that money goes. She grew up raising llamas and alpacas in 4-H and received our scholarship in 2023. She earned her DVM the next year, and her class-winning paper was on a parasite that affects camelids in North America. Today she's a large animal veterinarian in southwest Washington, and she sits on our board.</p>
+
+      <p>The research we fund ends up in barns, too. Dr. Erica McKenzie at OSU passed along this story about one of our studies:</p>
+
+      <blockquote>
+        <p>"I was contacted by the University of Georgia about a sick cria. They tried the dose rate from our NWCF study and saw a fourfold increase in white count in 48 hours. They were very happy."</p>
+        <cite>Dr. Erica McKenzie, Oregon State University</cite>
+      </blockquote>
+
+      <p>Our board is all volunteers, and every dollar raised at our fundraiser goes to camelid research and to the OSU research herd. If you can help this year, we'd be grateful.</p>
+
+      <div class="letter-give">
+        <p>You can give online through GiveButter. It takes a couple of minutes, and you'll get an emailed receipt.</p>
+        <a href="https://givebutter.com/REPLACE-WITH-NWCF-CAMPAIGN" class="btn btn-donate btn-lg" target="_blank" rel="noopener noreferrer">Give on GiveButter</a>
+        <small>Opens GiveButter in a new tab.</small>
       </div>
-    </section>
 
-    <!-- ===================== IMPACT BAR ===================== -->
-    <section class="impact-bar" aria-label="Foundation impact">
-      <div class="container">
-        <div class="impact-stats">
-          <div class="impact-stat">
-            <strong>40</strong>
-            <span>Years of research funding</span>
-          </div>
-          <div class="impact-stat">
-            <strong>80+</strong>
-            <span>Studies funded since 1987</span>
-          </div>
-          <div class="impact-stat">
-            <strong>$44,000+</strong>
-            <span>Scholarship dollars awarded</span>
-          </div>
-          <div class="impact-stat">
-            <strong>100%</strong>
-            <span>Of fundraiser funds go to research</span>
-          </div>
-        </div>
+      <p>Thank you for caring about these animals as much as we do.</p>
+
+      <div class="letter-sign">
+        <strong>Glen Pfefferkorn</strong>
+        <span>President and founding director, North West Camelid Foundation</span>
       </div>
-    </section>
 
-    <!-- ===================== WHERE YOUR GIFT GOES ===================== -->
-    <section class="section" aria-labelledby="gift-heading">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">Where Your Gift Goes</span>
-          <h2 id="gift-heading">Better Science. Healthier Herds.</h2>
-          <p class="lead">Your gift to the fundraiser supports the same work NWCF has done for four decades, in partnership with Oregon State University.</p>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Fund Research</h3>
-            <p>We award grants to qualified veterinary researchers at OSU, funding studies that directly improve camelid health outcomes.</p>
-            <a href="research.html" class="card-link">Explore our research →</a>
-          </div>
-          <div class="card">
-            <h3>Award Scholarships</h3>
-            <p>Each year we award scholarships to veterinary students with a passion for camelid medicine, helping build the next generation of specialists.</p>
-            <a href="scholarships.html" class="card-link">Meet our scholars →</a>
-          </div>
-          <div class="card">
-            <h3>Support the OSU Herd</h3>
-            <p>Donations help maintain the OSU research herd, the animals that make hands-on camelid research and teaching possible.</p>
-            <a href="about.html" class="card-link">About NWCF →</a>
-          </div>
-        </div>
-      </div>
-    </section>
+      <p class="letter-ps"><strong>P.S.</strong> If you'd rather write a check, make it out to the North West Camelid Foundation and mail it to 21319 NE 68th Street, Vancouver, WA 98682-9674.</p>
 
-    <!-- ===================== GIVE ===================== -->
-    <section class="section section--bg" aria-labelledby="give-heading">
-      <div class="container">
-        <div class="donate-box" style="max-width:640px; margin-inline:auto;">
-          <span class="section-label">Give Today</span>
-          <h2 id="give-heading">Make Your Gift on GiveButter</h2>
-          <p class="lead">GiveButter handles the payment securely and emails you a receipt for your records.</p>
-          <a href="https://givebutter.com/REPLACE-WITH-NWCF-CAMPAIGN" class="btn btn-donate btn-lg" target="_blank" rel="noopener noreferrer">Give on GiveButter</a>
-          <p style="font-size:0.875rem; color:var(--muted); margin:1.5rem 0 0.5rem;">Prefer to mail a check?</p>
-          <div class="donate-address">
-            <strong>North West Camelid Foundation</strong>
-            21319 NE 68th Street<br>
-            Vancouver, WA 98682-9674
-          </div>
-        </div>
-        <p class="ein-notice">The NWCF is a 501(c)(3) organization. All donations are tax deductible. EIN: <strong>94-3192267</strong></p>
-      </div>
-    </section>
+      <p class="letter-ein">The NWCF is a 501(c)(3) organization. All donations are tax deductible. EIN: 94-3192267.</p>
 
-    <!-- ===================== CTA BAND ===================== -->
-    <section class="cta-band cta-band--light" aria-labelledby="share-heading">
-      <div class="container">
-        <span class="section-label">Spread the Word</span>
-        <h2 id="share-heading">Share the Fundraiser</h2>
-        <p>Every new supporter expands our ability to fund research. Share this page with fellow camelid owners, breeders, and veterinarians.</p>
-        <div class="cta-buttons">
-          <a href="https://givebutter.com/REPLACE-WITH-NWCF-CAMPAIGN" class="btn btn-donate btn-lg" target="_blank" rel="noopener noreferrer">Give on GiveButter</a>
-          <a href="donate.html" class="btn btn-secondary btn-lg">Other Ways to Give</a>
-        </div>
-      </div>
-    </section>
-
+    </article>
   </main>
 
   <!-- ===================== FOOTER ===================== -->
