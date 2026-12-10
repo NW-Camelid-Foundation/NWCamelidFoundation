@@ -12,6 +12,7 @@
   --green-dark:  #6B4D42;   /* Warm brown hover */
   --terra:       #99461D;   /* Terracotta — primary accent, filled CTAs */
   --terra-light: #F0EDE8;   /* Terracotta tint — icon backgrounds */
+  --accent:      var(--terra); /* Alias used by event and notice styles */
   --gold:        #D99F3D;   /* Warm gold — accents on dark surfaces */
 
   /* === Surface Colors === */
