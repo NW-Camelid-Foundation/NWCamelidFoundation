@@ -424,7 +424,7 @@ blockquote {
 
 .logo-text {
   font-family: var(--font-heading);
-  font-size: 1.35rem;
+  font-size: 1.5rem;
   letter-spacing: 0.025em;
   color: var(--light);
   line-height: 1.2;
