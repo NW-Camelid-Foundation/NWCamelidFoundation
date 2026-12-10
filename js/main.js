@@ -161,3 +161,15 @@
     }
   });
 })();
+
+// Thank-you page: show the message that matches the form just sent.
+// Jotform redirects to thanks.html?sent=message or thanks.html?sent=signup.
+(function () {
+  var sent = new URLSearchParams(window.location.search).get('sent');
+  if (!sent) return;
+  var match = document.querySelector('[data-thanks="' + sent + '"]');
+  if (!match) return;
+  document.querySelectorAll('[data-thanks]').forEach(function (el) {
+    el.hidden = el !== match;
+  });
+})();

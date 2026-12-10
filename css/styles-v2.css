@@ -1643,6 +1643,81 @@ blockquote {
 }
 
 /* ------------------------------------------------------------
+   13b. Form Fields (contact, newsletter, event signup)
+   Shared by every on-page form. Footer signup keeps its own
+   dark-surface styles in section 16.
+   ------------------------------------------------------------ */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-label {
+  font-size: var(--size-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-label__optional {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.form-control {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+  font-size: var(--size-base);   /* 16px keeps iOS from zooming on focus */
+  line-height: 1.4;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-control::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--terra);
+  box-shadow: 0 0 0 3px rgba(153, 70, 29, 0.2);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+.form-note {
+  font-size: var(--size-sm);
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Email field + button on one row, stacking on narrow screens */
+.form-inline {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.form-inline .form-control {
+  flex: 1 1 12rem;
+}
+
+/* ------------------------------------------------------------
    14. Content + Sidebar Layout
    ------------------------------------------------------------ */
 .content-layout {

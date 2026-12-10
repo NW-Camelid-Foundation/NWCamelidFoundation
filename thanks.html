@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <meta name="robots" content="noindex">
+  <title>Thank You — North West Camelid Foundation</title>
+  <link rel="stylesheet" href="css/styles-v2.css?v=brown177">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="site-logo" aria-label="North West Camelid Foundation — home">
+          <img src="images/nwcfLogo-nav.svg" alt="North West Camelid Foundation" class="logo-img">
+          <span class="logo-text">North West Camelid Foundation</span>
+        </a>
+        <button class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+                        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <ul>
+            <li class="has-dropdown">
+              <a href="#" aria-haspopup="true" aria-expanded="false">About</a>
+              <ul class="dropdown">
+                <li><a href="about.html">About NWCF</a></li>
+                <li><a href="leadership.html">Leadership</a></li>
+                <li><a href="contact.html">Contact</a></li>
+              </ul>
+            </li>
+            <li class="has-dropdown">
+              <a href="#" aria-haspopup="true" aria-expanded="false">Our Work</a>
+              <ul class="dropdown">
+                <li><a href="research.html">Research</a></li>
+                <li><a href="scholarships.html">Scholarships</a></li>
+              </ul>
+            </li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="news.html">News</a></li>
+            <li class="nav-donate"><a href="donate.html">Donate</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="container">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Thank You</span></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ===================== PAGE HERO ===================== -->
+    <!-- Jotform sends visitors here after a form is submitted.
+         ?sent=message (contact form) or ?sent=signup (email updates). -->
+    <section class="page-hero">
+      <div class="container">
+        <h1>Thank You</h1>
+        <p class="lead" data-thanks="default">We received your form. Thank you for reaching out to the North West Camelid Foundation.</p>
+        <p class="lead" data-thanks="message" hidden>We received your message. Someone from the Foundation will get back to you soon.</p>
+        <p class="lead" data-thanks="signup" hidden>You're signed up. We'll email you about news, events, and scholarship opportunities.</p>
+        <div class="btn-group">
+          <a href="index.html" class="btn btn-primary">Back to the homepage</a>
+          <a href="events.html" class="btn btn-secondary">See upcoming events</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="site-footer__top">
+
+        <div class="site-footer__brand">
+          <div class="site-footer__logo">North West Camelid Foundation</div>
+          <p class="site-footer__text">
+            Raising funds to support education and medical research for the health and well-being of camelids worldwide.
+          </p>
+          <p class="site-footer__text site-footer__text--legal">The NWCF is a 501(c)(3) organization. All donations are tax deductible. EIN: 94-3192267</p>
+        </div>
+
+        <div>
+          <h3 class="site-footer__heading">Explore</h3>
+          <nav class="site-footer__nav" aria-label="Footer explore">
+            <a href="research.html">Research</a>
+            <a href="events.html">Events</a>
+            <a href="scholarships.html">Scholarships</a>
+            <a href="news.html">News</a>
+          </nav>
+        </div>
+
+        <div>
+          <h3 class="site-footer__heading">Connect</h3>
+          <div class="site-footer__meta">
+            <a href="about.html">About NWCF</a>
+            <a href="contact.html">Contact</a>
+            <a href="donate.html">Donate</a>
+            <a href="mailto:info@NWCamelidFoundation.org">Email Us</a>
+          </div>
+        </div>
+
+        <div class="site-footer__signup">
+          <h3 class="site-footer__heading">Stay informed</h3>
+          <p class="site-footer__text">Get updates on research, events, and scholarship opportunities.</p>
+          <form class="site-footer__form" action="https://submit.jotform.com/submit/JOTFORM_SIGNUP_ID" method="post" accept-charset="utf-8" aria-label="Email updates signup">
+            <input type="hidden" name="formID" value="JOTFORM_SIGNUP_ID">
+            <input type="hidden" name="FIELD_SIGNUP_SOURCE" value="Footer">
+            <label class="sr-only" for="footer-signup-email">Email address</label>
+            <input class="site-footer__input" type="email" id="footer-signup-email" name="FIELD_SIGNUP_EMAIL" placeholder="Email address" autocomplete="email" required>
+            <button class="btn btn-light" type="submit">Subscribe</button>
+          </form>
+        </div>
+
+      </div>
+      <div class="site-footer__bottom">
+        <div class="site-footer__copyright">
+          &copy; 2026 North West Camelid Foundation. All rights reserved.
+        </div>
+        <div class="site-footer__social">
+          <a href="https://www.facebook.com/NWCamelids" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.791-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=brown97"></script>
+</body>
+</html>

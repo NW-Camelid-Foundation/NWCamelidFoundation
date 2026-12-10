@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
   <meta name="description" content="Contact the North West Camelid Foundation with questions about research, events, scholarships, or membership.">
   <title>Contact — North West Camelid Foundation</title>
-  <link rel="stylesheet" href="css/styles-v2.css?v=brown176">
+  <link rel="stylesheet" href="css/styles-v2.css?v=brown177">
 </head>
 <body>
 
@@ -95,33 +95,35 @@
           </div>
 
           <div>
-            <h2>Send Us a Message</h2>
-            <form action="#" method="post" aria-label="Contact form" style="margin-top:0.5rem;">
-              <div style="display:flex; flex-direction:column; gap:1rem;">
-                <div>
-                  <label for="contact-name" style="display:block; font-size:0.875rem; font-weight:600; margin-bottom:0.3rem;">Your name <span aria-hidden="true">*</span></label>
-                  <input type="text" id="contact-name" name="name" required autocomplete="name" placeholder="Jane Smith" style="width:100%; padding:0.6rem 0.75rem; border:1px solid var(--border); border-radius:4px; font-family:inherit; font-size:0.9375rem;">
-                </div>
-                <div>
-                  <label for="contact-email" style="display:block; font-size:0.875rem; font-weight:600; margin-bottom:0.3rem;">Email address <span aria-hidden="true">*</span></label>
-                  <input type="email" id="contact-email" name="email" required autocomplete="email" placeholder="jane@yourfarm.com" style="width:100%; padding:0.6rem 0.75rem; border:1px solid var(--border); border-radius:4px; font-family:inherit; font-size:0.9375rem;">
-                </div>
-                <div>
-                  <label for="contact-subject" style="display:block; font-size:0.875rem; font-weight:600; margin-bottom:0.3rem;">Subject</label>
-                  <select id="contact-subject" name="subject" style="width:100%; padding:0.6rem 0.75rem; border:1px solid var(--border); border-radius:4px; font-family:inherit; font-size:0.9375rem; background:white;">
-                    <option value="">Select a topic</option>
-                    <option>General question</option>
-                    <option>Research proposal</option>
-                    <option>Scholarship inquiry</option>
-                    <option>Event inquiry</option>
-                    <option>Donation question</option>
-                    <option>Other</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="contact-message" style="display:block; font-size:0.875rem; font-weight:600; margin-bottom:0.3rem;">Message <span aria-hidden="true">*</span></label>
-                  <textarea id="contact-message" name="message" required rows="5" placeholder="How can we help?" style="width:100%; padding:0.6rem 0.75rem; border:1px solid var(--border); border-radius:4px; font-family:inherit; font-size:0.9375rem; resize:vertical;"></textarea>
-                </div>
+            <h2 id="contact-form-heading">Send Us a Message</h2>
+            <form class="form-stack" action="https://submit.jotform.com/submit/JOTFORM_CONTACT_ID" method="post" accept-charset="utf-8" aria-labelledby="contact-form-heading">
+              <input type="hidden" name="formID" value="JOTFORM_CONTACT_ID">
+              <p class="form-note">Required fields are marked with an asterisk (*).</p>
+              <div class="form-field">
+                <label class="form-label" for="contact-name">Your name <span aria-hidden="true">*</span></label>
+                <input class="form-control" type="text" id="contact-name" name="FIELD_CONTACT_NAME" required autocomplete="name">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="contact-email">Email address <span aria-hidden="true">*</span></label>
+                <input class="form-control" type="email" id="contact-email" name="FIELD_CONTACT_EMAIL" required autocomplete="email">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="contact-subject">Subject</label>
+                <select class="form-control" id="contact-subject" name="FIELD_CONTACT_TOPIC">
+                  <option value="">Select a topic</option>
+                  <option>General question</option>
+                  <option>Research proposal</option>
+                  <option>Scholarship inquiry</option>
+                  <option>Event inquiry</option>
+                  <option>Donation question</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="contact-message">Message <span aria-hidden="true">*</span></label>
+                <textarea class="form-control" id="contact-message" name="FIELD_CONTACT_MESSAGE" required rows="5"></textarea>
+              </div>
+              <div>
                 <button type="submit" class="btn btn-primary">Send Message</button>
               </div>
             </form>
@@ -169,8 +171,11 @@
         <div class="site-footer__signup">
           <h3 class="site-footer__heading">Stay informed</h3>
           <p class="site-footer__text">Get updates on research, events, and scholarship opportunities.</p>
-          <form class="site-footer__form" action="#" method="post">
-            <input class="site-footer__input" type="email" name="email" placeholder="Email address" aria-label="Email address" />
+          <form class="site-footer__form" action="https://submit.jotform.com/submit/JOTFORM_SIGNUP_ID" method="post" accept-charset="utf-8" aria-label="Email updates signup">
+            <input type="hidden" name="formID" value="JOTFORM_SIGNUP_ID">
+            <input type="hidden" name="FIELD_SIGNUP_SOURCE" value="Footer">
+            <label class="sr-only" for="footer-signup-email">Email address</label>
+            <input class="site-footer__input" type="email" id="footer-signup-email" name="FIELD_SIGNUP_EMAIL" placeholder="Email address" autocomplete="email" required>
             <button class="btn btn-light" type="submit">Subscribe</button>
           </form>
         </div>
@@ -191,6 +196,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=brown96"></script>
+  <script src="js/main.js?v=brown97"></script>
 </body>
 </html>
