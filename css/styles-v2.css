@@ -561,8 +561,8 @@ blockquote {
 /* Narrow desktop (just above the hamburger breakpoint): tighten the
    header so the logo and full menu fit on one line without scrolling. */
 @media (min-width: 901px) and (max-width: 1080px) {
-  .site-logo { gap: 0.625rem; }
-  .logo-img { width: 52px; height: 52px; }
+  .site-logo { gap: 1rem; }
+  .logo-img { height: 34px; }
   .logo-text { font-size: 1.25rem; }
   .main-nav { padding-left: 1rem; }
   .main-nav > ul { gap: 0.125rem; }
