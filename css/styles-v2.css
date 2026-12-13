@@ -409,6 +409,18 @@ blockquote {
   object-fit: contain;
 }
 
+/* Homepage only: larger logo on desktop. Starts at 1024px so the nav
+   still fits on small laptops; tablets and phones keep the standard size. */
+@media (min-width: 1024px) {
+  .site-header--home {
+    --nav-height: 96px;
+  }
+  .site-header--home .logo-img {
+    width: 88px;
+    height: 88px;
+  }
+}
+
 .logo-fallback {
   width: 48px;
   height: 48px;
