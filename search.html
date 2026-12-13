@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <meta name="description" content="Search the North West Camelid Foundation website for research, scholarships, events, news, and more.">
+  <title>Search — North West Camelid Foundation</title>
+  <link rel="stylesheet" href="css/styles-v2.css?v=brown178">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="site-logo" aria-label="North West Camelid Foundation — home">
+          <img src="images/nwcfLogo-nav.svg" alt="North West Camelid Foundation" class="logo-img">
+          <span class="logo-text">North West Camelid Foundation</span>
+        </a>
+        <button class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+                        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <ul>
+            <li class="has-dropdown">
+              <a href="#" aria-haspopup="true" aria-expanded="false">About</a>
+              <ul class="dropdown">
+                <li><a href="about.html">About NWCF</a></li>
+                <li><a href="leadership.html">Leadership</a></li>
+                <li><a href="contact.html">Contact</a></li>
+              </ul>
+            </li>
+            <li class="has-dropdown">
+              <a href="#" aria-haspopup="true" aria-expanded="false">Our Work</a>
+              <ul class="dropdown">
+                <li><a href="research.html">Research</a></li>
+                <li><a href="scholarships.html">Scholarships</a></li>
+              </ul>
+            </li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="news.html">News</a></li>
+            <li class="nav-search">
+              <a href="search.html">
+                <svg class="nav-search__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+                <span class="nav-search__label">Search</span>
+              </a>
+            </li>
+            <li class="nav-donate"><a href="donate.html">Donate</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="container">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Search</span></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ===================== PAGE HERO ===================== -->
+    <section class="page-hero">
+      <div class="container">
+        <h1>Search the Site</h1>
+        <p class="lead">Find research, scholarships, events, news, and more.</p>
+
+        <form class="search-form" id="site-search-form" role="search" action="search.html" method="get">
+          <label class="search-form__label" for="site-search-input">Search for</label>
+          <div class="search-form__row">
+            <input class="search-form__input" id="site-search-input" type="search" name="q" autocomplete="off" spellcheck="false">
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTS ===================== -->
+    <section class="section" aria-labelledby="search-results-heading">
+      <div class="container">
+        <h2 id="search-results-heading" class="sr-only">Search results</h2>
+        <p class="search-status" id="site-search-status" role="status" aria-live="polite">Type a word or two to search the site.</p>
+        <ol class="search-results" id="site-search-results"></ol>
+        <noscript><p>Search needs JavaScript turned on. You can still use the menu above to find any page.</p></noscript>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="site-footer__top">
+
+        <div class="site-footer__brand">
+          <div class="site-footer__logo">North West Camelid Foundation</div>
+          <p class="site-footer__text">
+            Raising funds to support education and medical research for the health and well-being of camelids worldwide.
+          </p>
+          <p class="site-footer__text site-footer__text--legal">The NWCF is a 501(c)(3) organization. All donations are tax deductible. EIN: 94-3192267</p>
+        </div>
+
+        <div>
+          <h3 class="site-footer__heading">Explore</h3>
+          <nav class="site-footer__nav" aria-label="Footer explore">
+            <a href="research.html">Research</a>
+            <a href="events.html">Events</a>
+            <a href="scholarships.html">Scholarships</a>
+            <a href="news.html">News</a>
+          </nav>
+        </div>
+
+        <div>
+          <h3 class="site-footer__heading">Connect</h3>
+          <div class="site-footer__meta">
+            <a href="about.html">About NWCF</a>
+            <a href="contact.html">Contact</a>
+            <a href="donate.html">Donate</a>
+            <a href="mailto:info@NWCamelidFoundation.org">Email Us</a>
+          </div>
+        </div>
+
+        <div class="site-footer__signup">
+          <h3 class="site-footer__heading">Stay informed</h3>
+          <p class="site-footer__text">Get updates on research, events, and scholarship opportunities.</p>
+          <form class="site-footer__form" action="#" method="post">
+            <input class="site-footer__input" type="email" name="email" placeholder="Email address" aria-label="Email address" />
+            <button class="btn btn-light" type="submit">Subscribe</button>
+          </form>
+        </div>
+
+      </div>
+      <div class="site-footer__bottom">
+        <div class="site-footer__copyright">
+          &copy; 2026 North West Camelid Foundation. All rights reserved.
+        </div>
+        <div class="site-footer__social">
+          <a href="https://www.facebook.com/NWCamelids" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.791-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=brown96"></script>
+  <script src="js/search.js?v=1"></script>
+</body>
+</html>
