@@ -2036,7 +2036,11 @@ blockquote {
 }
 
 /* Light variant — warm parchment background */
-.cta-band--light {
+/* Light closing call-to-action band. Use on the last section before the
+   footer so it does not run into the dark footer.
+   .section--cta is the same treatment for standard .section blocks. */
+.cta-band--light,
+.section--cta {
   background: var(--bg);
 }
 
