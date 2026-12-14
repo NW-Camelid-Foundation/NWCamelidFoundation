@@ -1,0 +1,7 @@
+# Files that should never be served as part of the website
+.git
+.github
+.assetsignore
+wrangler.jsonc
+node_modules
+.DS_Store

@@ -1,0 +1,16 @@
+{
+  // Cloudflare settings for the NWCF website (a plain static site, no build step).
+  // This matches what Cloudflare set up automatically for the live site.
+  // Having it in the repository lets pull request previews build too.
+  "name": "nwcamelidfoundation",
+  "compatibility_date": "2026-12-08",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  },
+  // Needed by Cloudflare's pull request previews ("wrangler preview").
+  // Empty on purpose: previews use the same settings as above.
+  "previews": {}
+}
