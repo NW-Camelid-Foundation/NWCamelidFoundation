@@ -9,5 +9,8 @@
   },
   "assets": {
     "directory": "."
-  }
+  },
+  // Needed by Cloudflare's pull request previews ("wrangler preview").
+  // Empty on purpose: previews use the same settings as above.
+  "previews": {}
 }
