@@ -185,7 +185,7 @@
   var STORAGE_KEY       = 'nwcf-newsletter-popup';
 
   var MESSAGES = {
-    sent: 'Thank you! Mailchimp opened in a new tab to finish your signup. Please check your email for a confirmation link.'
+    sent: 'Thank you for subscribing!'
   };
 
   // ── Remember whether to show the pop-up (fails quietly if storage is off) ──
