@@ -15,7 +15,7 @@
   'use strict';
 
   var EXTRA_PAGES = ['index.html', 'honorarium.html'];
-  var SKIP_PAGES  = ['search.html', 'style-guide.html'];
+  var SKIP_PAGES  = ['search.html'];
   var CACHE_KEY   = 'nwcf-search-index-v2';   // change the number to clear old saved copies
   var MAX_RESULTS = 25;
 
