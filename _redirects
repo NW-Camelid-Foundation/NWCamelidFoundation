@@ -1,0 +1,47 @@
+# Old WordPress addresses -> matching pages on the new site.
+# Keeps old links (Google, past emails, other websites) working after the switch.
+# Format: old-address  new-address  301 (permanent move)
+
+# Old pages that were renamed
+/camelid-research/                     /research       301
+/camelid-research                      /research       301
+/nwcf-scholarship/                     /scholarships   301
+/nwcf-scholarship                      /scholarships   301
+/board-of-directors/                   /leadership     301
+/board-of-directors                    /leadership     301
+/education-and-fundraising/            /events         301
+/education-and-fundraising             /events         301
+/2023-conference-papers/               /events         301
+/2023-conference-papers                /events         301
+/fun-under-the-trees-registration/     /events         301
+/fun-under-the-trees-registration      /events         301
+/fun-under-the-trees-donation-form/    /events         301
+/fun-under-the-trees-donation-form     /events         301
+
+# Old news posts -> News page
+/2017-nwcf-owners-conference/                              /news  301
+/2016-education-seminar-fundraiser/                        /news  301
+/nwcf-2015-education-conference-fundraising-reception/     /news  301
+/austria-looks-to-oregon-for-camelid-expertise/            /news  301
+/osu-vet-college-has-another-endowed-professorship/        /news  301
+/new-dean-of-osu-veterinary-school-announced/              /news  301
+/spit-happens-learning-camelid-healthcare-in-the-field/    /news  301
+/osu-college-of-vet-medicine-donor/                        /news  301
+/2023-camelid-conference/                                  /news  301
+/camelid-fun-under-the-trees-in-central-or-2024/           /news  301
+/camelid-fun-under-the-trees-nwcfs-2024-fundraiser-event/  /news  301
+/2025-fundraising-event-frog-farm/                         /news  301
+/a-message-from-dean-tornquist/                            /news  301
+/category/*                                                /news  301
+
+# Old document links -> same documents on the new site
+/wp-content/uploads/2026/05/NWCF_Research_Investment_History_2026.pdf     /documents/NWCF_Research_Investment_History_2026.pdf     301
+/wp-content/uploads/2026/05/2026_ResearchProposalGuidelines_NWCF_FINAL.pdf /documents/2026_ResearchProposalGuidelines_NWCF_FINAL.pdf 301
+/wp-content/uploads/2026/05/NWCF_Scholarship_Awards_2026.pdf              /documents/NWCF_Scholarship_Awards_2026.pdf              301
+/wp-content/uploads/2026/05/2026_GrantApplication_NWCF_FINAL.pdf          /research                                                301
+/wp-content/uploads/2026/06/2026_ProjectReportForm_NWCF_FINAL.pdf         /documents/2026_ProjectReportForm_NWCF_FINAL.pdf         301
+/wp-content/uploads/2026/06/2026_GrantApplication_NWCF_2pp_FINAL.pdf      /documents/2026_GrantApplication_NWCF_2pp_FINAL.pdf      301
+/wp-content/uploads/2024/12/NWCF-Research-Investment-History-to-2024.pdf  /documents/NWCF-Research-Investment-History-to-2024.pdf  301
+/wp-content/uploads/2023/01/NWCF-Scholarship-History.pdf                  /documents/NWCF-Scholarship-History.pdf                  301
+/wp-content/uploads/2023/01/2023_NWCF_Research_Guidelines.pdf             /documents/2023_NWCF_Research_Guidelines.pdf             301
+/wp-content/uploads/2023/01/2023_NWCF_Research_Proposal_Application.pdf   /documents/NWCF_Research_Proposal_Application.pdf        301

@@ -1,0 +1,5 @@
+# Lets search engines visit the whole site and points them to the page list.
+User-agent: *
+Allow: /
+
+Sitemap: https://nwcamelidfoundation.org/sitemap.xml
