@@ -1710,6 +1710,130 @@ blockquote {
 }
 
 /* ------------------------------------------------------------
+   13b. Newsletter Signup (Mailchimp) — status, honeypot, pop-up
+   Forms with [data-newsletter] are handled by js/main.js.
+   ------------------------------------------------------------ */
+
+/* Mailchimp's bot trap: must stay in the form but never be seen */
+.signup-honeypot {
+  position: absolute;
+  left: -5000px;
+}
+
+/* Message shown after someone submits a signup form */
+.signup-status {
+  margin: 0.75rem 0 0;
+  font-size: var(--size-sm);
+  line-height: 1.5;
+  color: var(--text);
+}
+.signup-status:empty { display: none; }
+.signup-status.is-error { color: var(--terra); }
+.signup-status--dark,
+.signup-status--dark.is-error { color: var(--light); }
+.signup-status a { color: inherit; text-decoration: underline; }
+
+/* Timed pop-up: a small card in the corner, not a full-screen box */
+.newsletter-popup {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 900;
+  width: min(360px, calc(100vw - 2.5rem));
+  padding: 1.5rem 1.5rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--terra);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xl);
+  transform: translateY(1rem);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.newsletter-popup.is-visible {
+  transform: none;
+  opacity: 1;
+}
+.newsletter-popup[hidden] { display: none; }
+
+.newsletter-popup__title {
+  font-family: var(--font-heading);
+  font-size: var(--size-lg);
+  font-weight: 600;
+  color: var(--brown);
+  margin: 0 2rem 0.375rem 0;
+}
+.newsletter-popup__text {
+  margin: 0 0 1rem;
+  font-size: var(--size-sm);
+  color: var(--muted);
+}
+.newsletter-popup__form {
+  display: flex;
+  gap: 0.5rem;
+}
+.newsletter-popup__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--size-sm);
+}
+.newsletter-popup__input:focus {
+  outline: 2px solid var(--terra);
+  outline-offset: 1px;
+}
+.newsletter-popup__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.newsletter-popup__close:hover { background: var(--panel); color: var(--text); }
+.newsletter-popup__close:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+
+/* Phones: a slim bar along the bottom edge */
+@media (max-width: 600px) {
+  .newsletter-popup {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    padding: 0.9rem 1rem 1rem;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+  }
+  .newsletter-popup__title { font-size: var(--size-md); margin-bottom: 0.5rem; }
+  .newsletter-popup__text { display: none; }
+  .newsletter-popup__close { top: 0.3rem; right: 0.3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter-popup { transition: none; transform: none; }
+}
+
+/* Never print the pop-up on top of a page */
+@media print {
+  .newsletter-popup { display: none !important; }
+}
+
+/* ------------------------------------------------------------
    14. Content + Sidebar Layout
    ------------------------------------------------------------ */
 .content-layout {

@@ -161,3 +161,160 @@
     }
   });
 })();
+
+// Newsletter signup (Mailchimp)
+// ─────────────────────────────────────────────────────────────────────────────
+// Every form with [data-newsletter] posts to the Foundation's Mailchimp list,
+// the same way Mailchimp's own embed code does: Mailchimp's page opens in a new
+// tab to confirm. (A background "post-json" request was tried first but was
+// didn't work reliably in real browsers, so we use the supported method.)
+//
+// The timed pop-up is built here too, so no page needs extra markup.
+// To change the list, edit NEWSLETTER_ACTION and the honeypot name below.
+// ─────────────────────────────────────────────────────────────────────────────
+(function () {
+  var NEWSLETTER_ACTION = 'https://nwcamelidfoundation.us9.list-manage.com/subscribe/post?u=179b27fc31a3819797f1047e8&id=fe67c7dded';
+  var HONEYPOT_NAME     = 'b_179b27fc31a3819797f1047e8_fe67c7dded';
+
+  // Pop-up settings
+  var POPUP_DELAY_MS    = 10000;   // show after 10 seconds...
+  var POPUP_SCROLL_AT   = 0.5;     // ...or once the visitor scrolls halfway down
+  var POPUP_SKIP_PAGES  = ['donate.html'];
+  var DAYS_AFTER_CLOSE  = 30;
+  var DAYS_AFTER_SIGNUP = 365;
+  var STORAGE_KEY       = 'nwcf-newsletter-popup';
+
+  var MESSAGES = {
+    sent: 'Thank you for subscribing!'
+  };
+
+  // ── Remember whether to show the pop-up (fails quietly if storage is off) ──
+  function snoozePopup(days) {
+    try {
+      localStorage.setItem(STORAGE_KEY, String(Date.now() + days * 86400000));
+    } catch (e) { /* storage unavailable */ }
+  }
+  function popupSnoozed() {
+    try {
+      return Number(localStorage.getItem(STORAGE_KEY) || 0) > Date.now();
+    } catch (e) { return true; }   // can't remember a "no", so don't nag
+  }
+
+  function statusFor(form) {
+    var next = form.nextElementSibling;
+    return next && next.classList.contains('signup-status') ? next : null;
+  }
+
+  function showStatus(el, text, isError) {
+    if (!el) { return; }
+    el.classList.toggle('is-error', !!isError);
+    el.textContent = text;
+  }
+
+  // ── Let the form post to Mailchimp in a new tab (Mailchimp's own method) ──
+  // Mailchimp shows its confirmation page (and a "not a robot" check when
+  // needed) in that tab. Here we just thank the visitor and quiet the pop-up.
+  function handleSubmit(e) {
+    var form = e.target;
+    if (!form.matches || !form.matches('form[data-newsletter]')) { return; }
+
+    var trap = form.elements[HONEYPOT_NAME];
+    if (trap && trap.value) { e.preventDefault(); return; }   // a bot filled the hidden field
+
+    showStatus(statusFor(form), MESSAGES.sent, false);
+    snoozePopup(DAYS_AFTER_SIGNUP);
+    // Clear the box after the browser has sent it
+    setTimeout(function () { form.reset(); }, 0);
+    document.dispatchEvent(new CustomEvent('nwcf:subscribed', { detail: { form: form } }));
+  }
+
+  document.addEventListener('submit', handleSubmit);
+
+  // ── Timed pop-up ───────────────────────────────────────────────────────────
+  var page = window.location.pathname.split('/').pop() || 'index.html';
+  if (POPUP_SKIP_PAGES.indexOf(page) !== -1 || popupSnoozed()) { return; }
+
+  var popup, timer;
+
+  function buildPopup() {
+    var action = NEWSLETTER_ACTION.replace(/&/g, '&amp;');
+    var el = document.createElement('aside');
+    el.className = 'newsletter-popup';
+    el.setAttribute('aria-labelledby', 'newsletter-popup-title');
+    el.hidden = true;
+    el.innerHTML =
+      '<button type="button" class="newsletter-popup__close" aria-label="Close newsletter signup">' +
+        '<span aria-hidden="true">&times;</span></button>' +
+      '<h2 class="newsletter-popup__title" id="newsletter-popup-title">Stay in the loop</h2>' +
+      '<p class="newsletter-popup__text">Get updates on research, events, and scholarship opportunities by email.</p>' +
+      '<form class="newsletter-popup__form" action="' + action + '" method="post" target="_blank" data-newsletter>' +
+        '<label class="sr-only" for="newsletter-popup-email">Email address</label>' +
+        '<input class="newsletter-popup__input" id="newsletter-popup-email" type="email" name="EMAIL" ' +
+          'placeholder="Email address" autocomplete="email" required />' +
+        '<div class="signup-honeypot" aria-hidden="true"><input type="text" name="' + HONEYPOT_NAME + '" tabindex="-1" value="" autocomplete="off" /></div>' +
+        '<button class="btn btn-primary" type="submit">Subscribe</button>' +
+      '</form>' +
+      '<p class="signup-status" role="status" aria-live="polite"></p>';
+    document.body.appendChild(el);
+    el.querySelector('.newsletter-popup__close').addEventListener('click', function () { closePopup(); });
+    return el;
+  }
+
+  function openPopup() {
+    clearTimeout(timer);
+    window.removeEventListener('scroll', onScroll);
+    if (popup || popupSnoozed()) { return; }
+    // Don't interrupt someone who is typing in a form or using the phone menu.
+    var active = document.activeElement;
+    var navOpen = document.querySelector('.main-nav.is-open');
+    if (navOpen || (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName))) {
+      timer = setTimeout(openPopup, 10000);
+      return;
+    }
+    popup = buildPopup();
+    popup.hidden = false;
+    requestAnimationFrame(function () { popup.classList.add('is-visible'); });
+    document.addEventListener('keydown', onKey);
+  }
+
+  function closePopup(afterSignup) {
+    if (!popup) { return; }
+    var hadFocus = popup.contains(document.activeElement);
+    if (afterSignup !== true) { snoozePopup(DAYS_AFTER_CLOSE); }
+    popup.remove();
+    popup = null;
+    document.removeEventListener('keydown', onKey);
+    if (hadFocus) {
+      var main = document.querySelector('main');
+      if (main) {
+        main.setAttribute('tabindex', '-1');
+        main.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function onKey(e) {
+    if (e.key === 'Escape') { closePopup(); }
+  }
+
+  function onScroll() {
+    var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollable > 0 && window.scrollY / scrollable >= POPUP_SCROLL_AT) { openPopup(); }
+  }
+
+  // Signed up somewhere else on the page? Tidy the pop-up away.
+  // Signed up in the pop-up itself? Leave the thank-you showing for a moment.
+  document.addEventListener('nwcf:subscribed', function (e) {
+    clearTimeout(timer);
+    window.removeEventListener('scroll', onScroll);
+    if (!popup) { return; }
+    if (popup.contains(e.detail.form)) {
+      setTimeout(function () { closePopup(true); }, 6000);
+    } else {
+      closePopup(true);
+    }
+  });
+
+  timer = setTimeout(openPopup, POPUP_DELAY_MS);
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
