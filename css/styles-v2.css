@@ -1309,7 +1309,7 @@ blockquote {
 
 .testimonial-quote p {
   font-family: var(--font-heading);
-  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-size: clamp(var(--size-base), 1.8vw, var(--size-md));
   font-style: italic;
   font-weight: 400;
   color: rgba(250, 248, 245, 0.95);
