@@ -177,7 +177,7 @@
   var HONEYPOT_NAME     = 'b_179b27fc31a3819797f1047e8_fe67c7dded';
 
   // Pop-up settings
-  var POPUP_DELAY_MS    = 30000;   // show after 30 seconds...
+  var POPUP_DELAY_MS    = 10000;   // show after 10 seconds...
   var POPUP_SCROLL_AT   = 0.5;     // ...or once the visitor scrolls halfway down
   var POPUP_SKIP_PAGES  = ['donate.html'];
   var DAYS_AFTER_CLOSE  = 30;
