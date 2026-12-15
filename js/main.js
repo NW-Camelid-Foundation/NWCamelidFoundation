@@ -328,6 +328,13 @@
     clearTimeout(timer);
     window.removeEventListener('scroll', onScroll);
     if (popup || popupSnoozed()) { return; }
+    // Don't interrupt someone who is typing in a form or using the phone menu.
+    var active = document.activeElement;
+    var navOpen = document.querySelector('.main-nav.is-open');
+    if (navOpen || (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName))) {
+      timer = setTimeout(openPopup, 10000);
+      return;
+    }
     popup = buildPopup();
     popup.hidden = false;
     requestAnimationFrame(function () { popup.classList.add('is-visible'); });
