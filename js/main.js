@@ -164,10 +164,10 @@
 
 // Newsletter signup (Mailchimp)
 // ─────────────────────────────────────────────────────────────────────────────
-// Every form with [data-newsletter] posts to the Foundation's Mailchimp list.
-// Without JavaScript the form still works: it opens Mailchimp's own page in a
-// new tab. With JavaScript we send it in the background (Mailchimp's
-// "post-json" endpoint) and show a friendly message right under the form.
+// Every form with [data-newsletter] posts to the Foundation's Mailchimp list,
+// the same way Mailchimp's own embed code does: Mailchimp's page opens in a new
+// tab to confirm. (A background "post-json" request was tried first but was
+// didn't work reliably in real browsers, so we use the supported method.)
 //
 // The timed pop-up is built here too, so no page needs extra markup.
 // To change the list, edit NEWSLETTER_ACTION and the honeypot name below.
@@ -175,7 +175,6 @@
 (function () {
   var NEWSLETTER_ACTION = 'https://nwcamelidfoundation.us9.list-manage.com/subscribe/post?u=179b27fc31a3819797f1047e8&id=fe67c7dded';
   var HONEYPOT_NAME     = 'b_179b27fc31a3819797f1047e8_fe67c7dded';
-  var SIGNUP_PAGE       = NEWSLETTER_ACTION.replace('/subscribe/post?', '/subscribe?');
 
   // Pop-up settings
   var POPUP_DELAY_MS    = 30000;   // show after 30 seconds...
@@ -186,11 +185,7 @@
   var STORAGE_KEY       = 'nwcf-newsletter-popup';
 
   var MESSAGES = {
-    confirm: 'Thank you! Please check your email and click the link to confirm your subscription.',
-    success: 'Thank you for subscribing!',
-    already: 'You’re already on our list. Thank you!',
-    error:   'Sorry, that didn’t work. Please check your email address and try again.',
-    network: 'Sorry, we couldn’t reach our mailing list just now.'
+    sent: 'Thank you! Mailchimp opened in a new tab to finish your signup. Please check your email for a confirmation link.'
   };
 
   // ── Remember whether to show the pop-up (fails quietly if storage is off) ──
@@ -210,86 +205,27 @@
     return next && next.classList.contains('signup-status') ? next : null;
   }
 
-  function showStatus(el, text, isError, withLink) {
+  function showStatus(el, text, isError) {
     if (!el) { return; }
     el.classList.toggle('is-error', !!isError);
     el.textContent = text;
-    if (withLink) {
-      el.appendChild(document.createTextNode(' You can also '));
-      var a = document.createElement('a');
-      a.href = SIGNUP_PAGE;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.textContent = 'sign up on our Mailchimp page';
-      el.appendChild(a);
-      el.appendChild(document.createTextNode('.'));
-    }
   }
 
-  // ── Send one form to Mailchimp with JSONP ──────────────────────────────────
-  function sendToMailchimp(form, done) {
-    var params = [];
-    Array.prototype.forEach.call(form.elements, function (field) {
-      if (field.name && field.type !== 'submit') {
-        params.push(encodeURIComponent(field.name) + '=' + encodeURIComponent(field.value.trim()));
-      }
-    });
-
-    var callback = 'nwcfMailchimp' + Date.now() + Math.floor(Math.random() * 1000);
-    var script   = document.createElement('script');
-    var finished = false;
-
-    function finish(data) {
-      if (finished) { return; }
-      finished = true;
-      clearTimeout(timer);
-      delete window[callback];
-      script.remove();
-      done(data);
-    }
-
-    var timer = setTimeout(function () { finish(null); }, 10000);
-    window[callback] = finish;
-    script.onerror = function () { finish(null); };
-    script.src = NEWSLETTER_ACTION.replace('/subscribe/post?', '/subscribe/post-json?') +
-                 '&' + params.join('&') + '&c=' + callback;
-    document.body.appendChild(script);
-  }
-
+  // ── Let the form post to Mailchimp in a new tab (Mailchimp's own method) ──
+  // Mailchimp shows its confirmation page (and a "not a robot" check when
+  // needed) in that tab. Here we just thank the visitor and quiet the pop-up.
   function handleSubmit(e) {
     var form = e.target;
     if (!form.matches || !form.matches('form[data-newsletter]')) { return; }
-    e.preventDefault();
 
-    var status = statusFor(form);
-    var button = form.querySelector('[type="submit"]');
-    var trap   = form.elements[HONEYPOT_NAME];
-    if (trap && trap.value) { return; }          // a bot filled the hidden field
+    var trap = form.elements[HONEYPOT_NAME];
+    if (trap && trap.value) { e.preventDefault(); return; }   // a bot filled the hidden field
 
-    if (button) { button.disabled = true; }
-    showStatus(status, 'Sending…', false);
-
-    sendToMailchimp(form, function (data) {
-      if (button) { button.disabled = false; }
-
-      if (!data) {
-        showStatus(status, MESSAGES.network, true, true);
-        return;
-      }
-      var msg = String(data.msg || '');
-      if (data.result === 'success') {
-        form.reset();
-        showStatus(status, /confirm/i.test(msg) ? MESSAGES.confirm : MESSAGES.success, false);
-        snoozePopup(DAYS_AFTER_SIGNUP);
-        document.dispatchEvent(new CustomEvent('nwcf:subscribed', { detail: { form: form } }));
-      } else if (/already subscribed/i.test(msg)) {
-        showStatus(status, MESSAGES.already, false);
-        snoozePopup(DAYS_AFTER_SIGNUP);
-        document.dispatchEvent(new CustomEvent('nwcf:subscribed', { detail: { form: form } }));
-      } else {
-        showStatus(status, MESSAGES.error, true, true);
-      }
-    });
+    showStatus(statusFor(form), MESSAGES.sent, false);
+    snoozePopup(DAYS_AFTER_SIGNUP);
+    // Clear the box after the browser has sent it
+    setTimeout(function () { form.reset(); }, 0);
+    document.dispatchEvent(new CustomEvent('nwcf:subscribed', { detail: { form: form } }));
   }
 
   document.addEventListener('submit', handleSubmit);
