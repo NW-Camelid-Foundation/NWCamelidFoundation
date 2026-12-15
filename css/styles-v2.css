@@ -1828,6 +1828,11 @@ blockquote {
   .newsletter-popup { transition: none; transform: none; }
 }
 
+/* Never print the pop-up on top of a page */
+@media print {
+  .newsletter-popup { display: none !important; }
+}
+
 /* ------------------------------------------------------------
    14. Content + Sidebar Layout
    ------------------------------------------------------------ */
