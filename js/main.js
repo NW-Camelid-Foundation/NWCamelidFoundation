@@ -318,3 +318,21 @@
   timer = setTimeout(openPopup, POPUP_DELAY_MS);
   window.addEventListener('scroll', onScroll, { passive: true });
 })();
+
+// Click-to-play videos: swap the thumbnail button for the YouTube player only when clicked,
+// so pages stay fast and YouTube loads nothing until a visitor asks for it.
+(function () {
+  document.querySelectorAll('.video-embed[data-youtube-id]').forEach(function (box) {
+    var button = box.querySelector('.video-embed__play');
+    if (!button) { return; }
+    button.addEventListener('click', function () {
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + box.dataset.youtubeId + '?autoplay=1&rel=0';
+      iframe.title = box.dataset.title || 'Video';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      box.replaceChild(iframe, button);
+      iframe.focus();
+    });
+  });
+})();
