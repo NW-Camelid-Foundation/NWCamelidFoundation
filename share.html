@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="robots" content="noindex"><!-- PREVIEW ONLY: remove before adding to the live site -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <meta name="description" content="Printable brochure and handout about the North West Camelid Foundation to share with llama and alpaca owners and vet offices.">
+  <title>Share the Foundation — North West Camelid Foundation</title>
+  <link rel="stylesheet" href="css/styles-v2.css?v=scholar1">
+  <style>
+    /* MOCK ONLY: move into css/styles-v2.css if this page is approved */
+    .page-hero--wide .lead { max-width: 820px; }
+    .share-grid { gap: 2.5rem; align-items: start; }
+    .share-item { display: grid; gap: 1.25rem; }
+    .share-thumb { display: block; width: auto; max-width: 100%; height: 400px; object-fit: contain; border: 1px solid var(--border); box-shadow: var(--shadow-sm); background: #fff; }
+    .share-thumb--portrait { }
+    .share-thumb--stack { border: 0; box-shadow: none; background: none; }
+    .share-item h3 { margin-bottom: 0.5rem; }
+    .share-meta { font-size: var(--size-sm); color: var(--muted); margin-top: 0.5rem; }
+    .share-tip { margin-top: 0.75rem; font-size: var(--size-sm); }
+    .share-note { margin-top: 3rem; }
+    @media (max-width: 760px) { .share-grid { grid-template-columns: 1fr; } .share-thumb { height: auto; width: 100%; } }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="site-logo" aria-label="North West Camelid Foundation — home">
+          <img src="images/nwcfLogo-nav.svg" alt="North West Camelid Foundation" class="logo-img">
+          <span class="logo-text">North West Camelid Foundation</span>
+        </a>
+        <button class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+                        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <ul>
+            <li class="has-dropdown">
+              <a href="#" aria-haspopup="true" aria-expanded="false">About</a>
+              <ul class="dropdown">
+                <li><a href="about.html">About NWCF</a></li>
+                <li><a href="leadership.html">Leadership</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="share.html">Share the Foundation</a></li>
+              </ul>
+            </li>
+            <li class="has-dropdown">
+              <a href="#" aria-haspopup="true" aria-expanded="false">Our Work</a>
+              <ul class="dropdown">
+                <li><a href="research.html">Research</a></li>
+                <li><a href="scholarships.html">Scholarships</a></li>
+              </ul>
+            </li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="news.html">News</a></li>
+            <li class="nav-search">
+              <a href="search.html">
+                <svg class="nav-search__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+                <span class="nav-search__label">Search</span>
+              </a>
+            </li>
+            <li class="nav-donate"><a href="donate.html">Donate</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="container">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Share the Foundation</span></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ===================== PAGE HERO ===================== -->
+    <section class="page-hero page-hero--wide">
+      <div class="container">
+        <h1>Share the Foundation</h1>
+        <p class="lead">Know someone who might be interested in our work? Please consider helping us spread the word. Our brochure and one-page handout are free to download and share.</p>
+      </div>
+    </section>
+
+    <!-- ===================== DOWNLOADS ===================== -->
+    <section class="section section--bg" aria-labelledby="downloads-heading">
+      <div class="container">
+        <h2 id="downloads-heading" class="sr-only">Printable materials</h2>
+        <div class="grid-2 share-grid">
+
+          <article class="share-item">
+            <img src="images/share-handout-1.jpg" alt="Preview of the one-page handout" class="share-thumb share-thumb--portrait" width="595" height="770" loading="lazy">
+            <div>
+              <h3>One-page handout</h3>
+              <p>A quick introduction for owners and vet offices. Prints on regular letter paper, and the links work if you email it.</p>
+              <p class="share-tip"><strong>Tip:</strong> print one-sided on letter paper. Color looks best, but black and white works too.</p>
+              <p class="share-meta">PDF, 1 page, letter size</p>
+              <div class="btn-group">
+                <a href="documents/print/NWCF-owner-handout.pdf" class="btn btn-primary" download>Download the handout</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="share-item">
+            <img src="images/share-brochure-both.jpg" alt="Preview of the trifold brochure, outside and inside" class="share-thumb share-thumb--stack" width="1073" height="827" loading="lazy">
+            <div>
+              <h3>Trifold brochure</h3>
+              <p>Our research, scholarships, events and ways to help, folded into thirds.</p>
+              <p class="share-tip"><strong>Tip:</strong> print double-sided and choose “flip on short edge.” Fold the right panel in first, then the left panel over it.</p>
+              <p class="share-meta">PDF, 2 pages, letter size</p>
+              <div class="btn-group">
+                <a href="documents/print/NWCF-brochure.pdf" class="btn btn-primary" download>Download the brochure</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+        <p class="share-note">Need something different, like copies for an event? <a href="contact.html">Contact us</a>.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="site-footer__top">
+
+        <div class="site-footer__brand">
+          <div class="site-footer__logo">North West Camelid Foundation</div>
+          <p class="site-footer__text">
+            Raising funds to support education and medical research for the health and well-being of camelids worldwide.
+          </p>
+          <p class="site-footer__text site-footer__text--legal">The NWCF is a 501(c)(3) organization. All donations are tax deductible. EIN: 94-3192267</p>
+        </div>
+
+        <div>
+          <h3 class="site-footer__heading">Explore</h3>
+          <nav class="site-footer__nav" aria-label="Footer explore">
+            <a href="research.html">Research</a>
+            <a href="events.html">Events</a>
+            <a href="scholarships.html">Scholarships</a>
+            <a href="news.html">News</a>
+          </nav>
+        </div>
+
+        <div>
+          <h3 class="site-footer__heading">Connect</h3>
+          <div class="site-footer__meta">
+            <a href="about.html">About NWCF</a>
+            <a href="contact.html">Contact</a>
+            <a href="donate.html">Donate</a>
+            <a href="mailto:info@NWCamelidFoundation.org">Email Us</a>
+          </div>
+        </div>
+
+        <div class="site-footer__signup">
+          <h3 class="site-footer__heading">Stay informed</h3>
+          <p class="site-footer__text">Get updates on research, events, and scholarship opportunities.</p>
+          <form class="site-footer__form" action="https://nwcamelidfoundation.us9.list-manage.com/subscribe/post?u=179b27fc31a3819797f1047e8&amp;id=fe67c7dded" method="post" target="_blank" data-newsletter>
+            <label class="sr-only" for="footer-email">Email address</label>
+            <input class="site-footer__input" id="footer-email" type="email" name="EMAIL" placeholder="Email address" autocomplete="email" required />
+            <div class="signup-honeypot" aria-hidden="true"><input type="text" name="b_179b27fc31a3819797f1047e8_fe67c7dded" tabindex="-1" value="" autocomplete="off" /></div>
+            <button class="btn btn-light" type="submit">Subscribe</button>
+          </form>
+          <p class="signup-status signup-status--dark" role="status" aria-live="polite"></p>
+        </div>
+
+      </div>
+      <div class="site-footer__bottom">
+        <div class="site-footer__copyright">
+          &copy; 2026 North West Camelid Foundation. All rights reserved.
+        </div>
+        <div class="site-footer__social">
+          <a href="https://www.facebook.com/NWCamelids" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.791-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=video1"></script>
+</body>
+</html>
