@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <meta name="robots" content="noindex"><!-- PREVIEW ONLY: remove before adding to the live site -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <meta name="description" content="Draft proposal for the board: using Givebutter for Foundation events and auctions in 2027.">
+  <title>Givebutter for 2027 events (draft proposal) — North West Camelid Foundation</title>
+  <link rel="stylesheet" href="css/styles-v2.css?v=scholar1">
+  <style>
+    /* PREVIEW ONLY: page-scoped styles for this draft proposal */
+    .draft-banner { background: var(--gold); color: var(--brown); text-align: center; font-size: var(--size-sm); padding: 0.6rem 1rem; line-height: 1.4; }
+    .proposal { max-width: 760px; }
+    .proposal h2 { margin-bottom: 0.75rem; }
+    .proposal p + p, .proposal p + ul, .proposal ul + p, .proposal table + p { margin-top: 1rem; }
+    .proposal ul { padding-left: 1.25rem; }
+    .proposal li + li { margin-top: 0.6rem; }
+    .proposal-examples { margin-top: 1.5rem; gap: 1.5rem; }
+    .proposal-examples .card:hover { transform: none; }
+    .proposal-table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; background: var(--white); box-shadow: var(--shadow-sm); border-radius: var(--radius-md); overflow: hidden; }
+    .proposal-table th, .proposal-table td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .proposal-table thead th { background: var(--panel); font-size: var(--size-sm); }
+    .proposal-table tr:last-child td { border-bottom: 0; }
+    .proposal-source { font-size: var(--size-sm); color: var(--muted); }
+  </style>
+</head>
+<body>
+
+  <!-- PREVIEW ONLY: remove this banner before adding the page to the live site -->
+  <div class="draft-banner" role="note">
+    <strong>Draft proposal for the board:</strong> this page is not on the live website.
+  </div>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="site-logo" aria-label="North West Camelid Foundation — home">
+          <img src="images/nwcfLogo-nav.svg" alt="North West Camelid Foundation" class="logo-img">
+          <span class="logo-text">North West Camelid Foundation</span>
+        </a>
+        <button class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">
+          <span></span><span></span><span></span>
+        </button>
+                        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <ul>
+            <li class="has-dropdown">
+              <a href="#" aria-haspopup="true" aria-expanded="false">About</a>
+              <ul class="dropdown">
+                <li><a href="about.html">About NWCF</a></li>
+                <li><a href="leadership.html">Leadership</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="share.html">Share the Foundation</a></li>
+              </ul>
+            </li>
+            <li class="has-dropdown">
+              <a href="#" aria-haspopup="true" aria-expanded="false">Our Work</a>
+              <ul class="dropdown">
+                <li><a href="research.html">Research</a></li>
+                <li><a href="scholarships.html">Scholarships</a></li>
+              </ul>
+            </li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="news.html">News</a></li>
+            <li class="nav-search">
+              <a href="search.html">
+                <svg class="nav-search__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg>
+                <span class="nav-search__label">Search</span>
+              </a>
+            </li>
+            <li class="nav-donate"><a href="donate.html">Donate</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <div class="container">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><span aria-current="page">Givebutter proposal</span></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ===================== PAGE HERO ===================== -->
+    <section class="page-hero section--white">
+      <div class="container">
+        <h1>Givebutter for 2027 events</h1>
+        <p class="lead">Givebutter is a free fundraising platform built for small nonprofits. It could handle the Foundation's event tickets and auctions starting in 2027.</p>
+      </div>
+    </section>
+
+    <!-- ===================== WHY NOW ===================== -->
+    <section class="section section--bg" aria-labelledby="why-heading">
+      <div class="container proposal">
+        <h2 id="why-heading">Why now</h2>
+        <p>The old website's event registration and auction forms (Gravity Forms with PayPal checkout) shut off with WordPress on December 31, 2026. The new website has no replacement yet, so the next event will need a way to sell tickets, take auction bids and keep a guest list.</p>
+      </div>
+    </section>
+
+    <!-- ===================== EXAMPLE ===================== -->
+    <section class="section section--white" aria-labelledby="example-heading">
+      <div class="container">
+        <div class="proposal">
+          <h2 id="example-heading">An example from the alpaca world</h2>
+          <p>The National Alpaca Foundation, a 501(c)(3) supporting alpaca health, youth and education, runs its fundraising on Givebutter.</p>
+        </div>
+        <div class="grid-2 proposal-examples">
+          <article class="card">
+            <h3>Fundraising page</h3>
+            <p>One page brings all of their campaigns together: a National Youth Show Fund, a Youth Impact Fund, a year-end campaign, two memorial and education funds, and their 2025 silent auction.</p>
+            <a class="card-link" href="https://givebutter.com/NAF" target="_blank" rel="noopener noreferrer">See their fundraising page<span class="sr-only"> (opens in a new tab)</span></a>
+          </article>
+          <article class="card">
+            <h3>Benefit auction</h3>
+            <p>Their Leaves &amp; Laughter Benefit Auction was held at the American Alpaca Showcase at the Iowa State Fairgrounds. Supporters could bid online, and the page also carried a livestream of the event.</p>
+            <a class="card-link" href="https://givebutter.com/iowabenefit2024" target="_blank" rel="noopener noreferrer">See their auction page<span class="sr-only"> (opens in a new tab)</span></a>
+          </article>
+        </div>
+        <div class="proposal">
+          <p style="margin-top:1.5rem">A page like this could hold the Foundation's research, OSU herd and scholarship funds alongside its events, with a link from the website.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== COST ===================== -->
+    <section class="section section--bg" aria-labelledby="cost-heading">
+      <div class="container proposal">
+        <h2 id="cost-heading">Cost</h2>
+        <p>The free account includes event pages, ticket sales, auctions, donation pages and a contact list, with no limit on events, users or contacts. Givebutter is paid for by an optional tip that buyers and donors are invited to add at checkout.</p>
+        <table class="proposal-table">
+          <thead>
+            <tr><th scope="col">Setting</th><th scope="col">What the Foundation pays</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Tip prompt on</td><td>No platform fee. Givebutter also covers card fees.</td></tr>
+            <tr><td>Tip prompt off</td><td>3% platform fee plus card fees (2.9% + 30&cent;)</td></tr>
+            <tr><td>Optional Plus plan</td><td>From $29 a month (not needed for a few events a year)</td></tr>
+          </tbody>
+        </table>
+        <p>Standard payouts to the Foundation's bank account are free. Some people may wonder whether the tip goes to the Foundation, so the event page should make that clear.</p>
+        <p class="proposal-source">Source: <a href="https://givebutter.com/pricing" target="_blank" rel="noopener noreferrer">Givebutter pricing</a>, checked December 18, 2026.</p>
+      </div>
+    </section>
+
+    <!-- ===================== HOW IT WOULD WORK ===================== -->
+    <section class="section section--white" aria-labelledby="how-heading">
+      <div class="container proposal">
+        <h2 id="how-heading">How it would work</h2>
+        <ul>
+          <li><strong>Ownership:</strong> a board member, such as the treasurer, would own the account and connect the Foundation's bank account. Kate can build the pages and link them from the website.</li>
+          <li><strong>Donations:</strong> the PayPal Donate button on the website stays as it is. Givebutter would be used for events and auctions.</li>
+          <li><strong>Newsletter (optional, later):</strong> Givebutter also has a free email tool, and a Mailchimp list can be imported. That is entirely Ann's call, and nothing about the newsletter needs to change for events.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== NEXT STEP ===================== -->
+    <section class="section section--bg" aria-labelledby="next-heading">
+      <div class="container proposal">
+        <h2 id="next-heading">Next step</h2>
+        <p>If you're interested, Kate can set up a sample event page (unpublished, no money involved) for your next event so you can see it with the Foundation's name and photos before deciding.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="site-footer__top">
+
+        <div class="site-footer__brand">
+          <div class="site-footer__logo">North West Camelid Foundation</div>
+          <p class="site-footer__text">
+            Raising funds to support education and medical research for the health and well-being of camelids worldwide.
+          </p>
+          <p class="site-footer__text site-footer__text--legal">The NWCF is a 501(c)(3) organization. All donations are tax deductible. EIN: 94-3192267</p>
+        </div>
+
+        <div>
+          <h3 class="site-footer__heading">Explore</h3>
+          <nav class="site-footer__nav" aria-label="Footer explore">
+            <a href="research.html">Research</a>
+            <a href="events.html">Events</a>
+            <a href="scholarships.html">Scholarships</a>
+            <a href="news.html">News</a>
+          </nav>
+        </div>
+
+        <div>
+          <h3 class="site-footer__heading">Connect</h3>
+          <div class="site-footer__meta">
+            <a href="about.html">About NWCF</a>
+            <a href="contact.html">Contact</a>
+            <a href="donate.html">Donate</a>
+            <a href="mailto:info@NWCamelidFoundation.org">Email Us</a>
+          </div>
+        </div>
+
+        <div class="site-footer__signup">
+          <h3 class="site-footer__heading">Stay informed</h3>
+          <p class="site-footer__text">Get updates on research, events, and scholarship opportunities.</p>
+          <form class="site-footer__form" action="https://nwcamelidfoundation.us9.list-manage.com/subscribe/post?u=179b27fc31a3819797f1047e8&amp;id=fe67c7dded" method="post" target="_blank" data-newsletter>
+            <label class="sr-only" for="footer-email">Email address</label>
+            <input class="site-footer__input" id="footer-email" type="email" name="EMAIL" placeholder="Email address" autocomplete="email" required />
+            <div class="signup-honeypot" aria-hidden="true"><input type="text" name="b_179b27fc31a3819797f1047e8_fe67c7dded" tabindex="-1" value="" autocomplete="off" /></div>
+            <button class="btn btn-light" type="submit">Subscribe</button>
+          </form>
+          <p class="signup-status signup-status--dark" role="status" aria-live="polite"></p>
+        </div>
+
+      </div>
+      <div class="site-footer__bottom">
+        <div class="site-footer__copyright">
+          &copy; 2026 North West Camelid Foundation. All rights reserved.
+        </div>
+        <div class="site-footer__social">
+          <a href="https://www.facebook.com/NWCamelids" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+              <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.791-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=video1"></script>
+</body>
+</html>
