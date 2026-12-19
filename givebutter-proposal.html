@@ -28,6 +28,9 @@
     .proposal-table th, .proposal-table td { text-align: left; padding: 0.85rem 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
     .proposal-table thead th { background: var(--panel); font-size: var(--size-sm); }
     .proposal-table tr:last-child td { border-bottom: 0; }
+    .proposal-list { padding-left: 1.1rem; margin-top: 0.75rem; }
+    .proposal-list li + li { margin-top: 0.5rem; }
+    .proposal-subhead { margin: 2rem 0 0.75rem; }
     .proposal-source { font-size: var(--size-sm); color: var(--muted); }
   </style>
 </head>
@@ -137,45 +140,53 @@
 
     <!-- ===================== FREE FEATURES ===================== -->
     <section class="section section--bg" aria-labelledby="features-heading">
-      <div class="container proposal">
-        <h2 id="features-heading">What the free account includes</h2>
-        <p>Every feature below comes with the free account, with unlimited users, contacts, campaigns and email sends.</p>
-        <ul>
-          <li><strong>Fundraising:</strong> donation forms, fundraising pages, and auctions</li>
-          <li><strong>Events:</strong> in-person, online or hybrid events, with ticket sales</li>
-          <li><strong>Donor list:</strong> a contact list (CRM) that keeps donors, ticket buyers and bidders in one place</li>
-          <li><strong>Email:</strong> an email editor for sending updates and newsletters</li>
-          <li><strong>Mail:</strong> printed thank-you letters and mailings, sent automatically or by hand (postage and printing at standard prices)</li>
-          <li><strong>Payments:</strong> card payment processing, plus Givebutter's optional Wallet and Spend cards</li>
-          <li><strong>Website tools:</strong> widgets, such as donate buttons and forms, that can be added to the Foundation's website</li>
-          <li><strong>Mobile app:</strong> to manage fundraising from a phone, including at events</li>
-          <li><strong>Connections:</strong> links to over 1,000 other apps</li>
-          <li><strong>Reports:</strong> standard reports on money raised</li>
-          <li><strong>Support:</strong> help by live chat and email, 24 hours a day, 7 days a week</li>
-        </ul>
-        <p>The paid Plus plan adds extras the Foundation would not need to start: automated workflows, task lists, ready-made reports, text messaging, video messages, QuickBooks Online syncing and phone support.</p>
-        <p class="proposal-source">Source: <a href="https://givebutter.com/pricing" target="_blank" rel="noopener noreferrer">Givebutter pricing</a>, checked December 18, 2026.</p>
-      </div>
-    </section>
-
-    <!-- ===================== DONOR OPTIONS ===================== -->
-    <section class="section section--white" aria-labelledby="options-heading">
-      <div class="container proposal">
-        <h2 id="options-heading">Options for donors and buyers</h2>
-        <ul>
-          <li><strong>Ways to pay:</strong> credit and debit cards, PayPal, Venmo, Cash App Pay, Apple Pay, Google Pay, bank transfer (ACH) and donor-advised funds. People can also choose to mail a check, and the Foundation can record cash and check payments by hand.</li>
-          <li><strong>In honor or in memory:</strong> donors can dedicate a gift to someone, and Givebutter can email the honoree or their family to let them know.</li>
+      <div class="container">
+        <div class="proposal">
+          <h2 id="features-heading">What the free account includes</h2>
+          <p>Everything below comes with the free account, with unlimited users, contacts, campaigns and email sends.</p>
+        </div>
+        <div class="grid-2 proposal-examples">
+          <article class="card">
+            <h3>Events</h3>
+            <ul class="proposal-list">
+          <li><strong>Event pages:</strong> for in-person, online or hybrid events</li>
+          <li><strong>Ticket sales:</strong> with custom questions at checkout (for example, meal choice)</li>
+          <li><strong>Auctions:</strong> online bidding, with optional fixed-price items</li>
+          <li><strong>Raffles:</strong> raffle ticket sales and winner selection</li>
+          <li><strong>Mobile app:</strong> to manage the event from a phone</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Fundraising</h3>
+            <ul class="proposal-list">
+          <li><strong>Donation forms and fundraising pages:</strong> including separate funds, such as research, the OSU research herd and scholarships</li>
+          <li><strong>In honor or in memory:</strong> donors can dedicate a gift to someone, and Givebutter can email the honoree or their family to let them know</li>
           <li><strong>Anonymous giving:</strong> donors can hide their name, their amount, or both from the public page. The Foundation still sees who gave, and the donor still gets a receipt.</li>
-          <li><strong>Monthly or yearly giving:</strong> donors can set up recurring gifts.</li>
-          <li><strong>Tax receipts:</strong> sent automatically by email after each gift.</li>
-          <li><strong>Extra options:</strong> matching gifts from a sponsor, raffles, memberships, and custom questions at checkout (for example, meal choice for an event).</li>
-        </ul>
-        <p class="proposal-source">Sources: Givebutter help articles on <a href="https://help.givebutter.com/en/articles/1726573-what-payment-methods-does-givebutter-accept" target="_blank" rel="noopener noreferrer">payment methods</a>, <a href="https://help.givebutter.com/en/articles/3408139-how-to-enable-and-manage-dedications-in-honor-in-memory-of" target="_blank" rel="noopener noreferrer">dedications</a> and <a href="https://help.givebutter.com/en/articles/1726570-how-to-donate-anonymously" target="_blank" rel="noopener noreferrer">anonymous giving</a>, and the <a href="https://givebutter.com/features" target="_blank" rel="noopener noreferrer">features page</a>.</p>
+          <li><strong>Monthly or yearly giving:</strong> donors can set up recurring gifts</li>
+          <li><strong>Matching gifts:</strong> a sponsor can match donations to multiply them</li>
+          <li><strong>Memberships:</strong> multiple levels, with recurring payments</li>
+          <li><strong>Tax receipts:</strong> sent automatically by email after each gift</li>
+            </ul>
+          </article>
+        </div>
+        <div class="proposal">
+          <h3 class="proposal-subhead">For both</h3>
+          <ul>
+          <li><strong>Ways to pay:</strong> credit and debit cards, PayPal, Venmo, Cash App Pay, Apple Pay, Google Pay, bank transfer (ACH) and donor-advised funds. People can also mail a check, and the Foundation can record cash and check payments by hand.</li>
+          <li><strong>Donor list:</strong> one contact list (CRM) that keeps donors, ticket buyers and bidders together</li>
+          <li><strong>Email:</strong> an email editor for updates and newsletters</li>
+          <li><strong>Mail:</strong> printed thank-you letters and mailings (postage and printing at standard prices)</li>
+          <li><strong>Website tools:</strong> widgets, such as buttons and forms, that can be added to the Foundation&#39;s website</li>
+          <li><strong>Reports and support:</strong> standard reports, and help by live chat and email 24 hours a day</li>
+          </ul>
+          <p>The paid Plus plan adds extras the Foundation would not need to start: automated workflows, task lists, ready-made reports, text messaging, video messages, QuickBooks Online syncing and phone support.</p>
+          <p class="proposal-source">Sources: <a href="https://givebutter.com/pricing" target="_blank" rel="noopener noreferrer">Givebutter pricing</a> and <a href="https://givebutter.com/features" target="_blank" rel="noopener noreferrer">features</a>, and Givebutter help articles on <a href="https://help.givebutter.com/en/articles/1726573-what-payment-methods-does-givebutter-accept" target="_blank" rel="noopener noreferrer">payment methods</a>, <a href="https://help.givebutter.com/en/articles/3408139-how-to-enable-and-manage-dedications-in-honor-in-memory-of" target="_blank" rel="noopener noreferrer">dedications</a> and <a href="https://help.givebutter.com/en/articles/1726570-how-to-donate-anonymously" target="_blank" rel="noopener noreferrer">anonymous giving</a>, checked December 18, 2026.</p>
+        </div>
       </div>
     </section>
 
     <!-- ===================== COST ===================== -->
-    <section class="section section--bg" aria-labelledby="cost-heading">
+    <section class="section section--white" aria-labelledby="cost-heading">
       <div class="container proposal">
         <h2 id="cost-heading">Cost</h2>
         <p>Givebutter is paid for by an optional tip that buyers and donors are invited to add at checkout.</p>
@@ -195,7 +206,7 @@
     </section>
 
     <!-- ===================== HOW IT WOULD WORK ===================== -->
-    <section class="section section--white" aria-labelledby="how-heading">
+    <section class="section section--bg" aria-labelledby="how-heading">
       <div class="container proposal">
         <h2 id="how-heading">How it would work</h2>
         <ul>
@@ -207,7 +218,7 @@
     </section>
 
     <!-- ===================== NEXT STEP ===================== -->
-    <section class="section section--bg" aria-labelledby="next-heading">
+    <section class="section section--white" aria-labelledby="next-heading">
       <div class="container proposal">
         <h2 id="next-heading">Next step</h2>
         <p>If you're interested, Kate can set up a sample event page (unpublished, no money involved) for your next event so you can see it with the Foundation's name and photos before deciding.</p>
